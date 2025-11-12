@@ -24,6 +24,13 @@ mongoose.connect(process.env.MONGO_URI)
 // Defining Routes
 app.use("/bot/v1/", chatbotRoutes)
 
+app.get('/',(req,res)=>{
+  res.send({
+    activeStatus: true,
+    error: false,
+  })
+})
+
 app.listen(port, () => {
   console.log(`Server is Running on Port ${port}`)
 })
