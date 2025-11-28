@@ -18,9 +18,10 @@ function Bot() {
     if (!input.trim()) return;
     setLoading(true);
     try {
-      const res = await axios.post("http://localhost:4002/bot/v1/message", {
-        text: input,
-      });
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/message`, {
+  text: input,
+});
+
 
       if (res.status === 200) {
         setMessages([
